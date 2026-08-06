@@ -37,10 +37,15 @@ One Must Fall: 2097:
   buy_cost_factor: 100                  # 10–1000 (100 = vanilla prices)
   money_small_value: 3000               # base credits per Money (Small) item
   money_large_value: 15000              # base credits per Money (Large) item
+  money_small_step: 150                 # extra credits per Money (Small) already received (0 = flat)
+  money_large_step: 750                 # extra credits per Money (Large) already received (0 = flat)
 ```
 
-Money values are further multiplied in-game by a per-tournament prize modifier
-(1× NAO / 2× Katushai / 3× WAR / 6× World Championship).
+Each Money item received credits its full value to **every HAR's wallet at once**
+(including HARs not yet unlocked, so they start funded once you unlock them) —
+not just the currently active HAR. Each successive item of the same type is
+worth a little more than the last, growing by its `_step` value; set a step to
+`0` for a perfectly flat, predictable value.
 
 ## Gameplay Notes
 

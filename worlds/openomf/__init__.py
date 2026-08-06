@@ -156,6 +156,8 @@ class OMFWorld(World):
             "buy_cost_factor":   self.options.buy_cost_factor.value,
             "money_small_value": self.options.money_small_value.value,
             "money_large_value": self.options.money_large_value.value,
+            "money_small_step":  self.options.money_small_step.value,
+            "money_large_step":  self.options.money_large_step.value,
             "shop_hints":        bool(self.options.shop_hints.value),
             "difficulty":        self.options.difficulty.value,
         }

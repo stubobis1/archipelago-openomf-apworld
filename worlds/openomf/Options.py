@@ -66,8 +66,9 @@ class BuyCostFactor(Range):
 
 
 class MoneySmallValue(Range):
-    """Base credit value for a Money (Small) item. The game further multiplies this
-    by a per-tournament prize modifier (1×/2×/3×/6× for NAO/Katushai/WAR/World)."""
+    """Base credit value for a Money (Small) item. Each Money (Small) item received
+    credits this amount (plus money_small_step growth) to every HAR's wallet at once,
+    not just the currently active HAR."""
     display_name = "Money (Small) Value"
     range_start = 100
     range_end   = 50000
@@ -75,12 +76,31 @@ class MoneySmallValue(Range):
 
 
 class MoneyLargeValue(Range):
-    """Base credit value for a Money (Large) item. The game further multiplies this
-    by a per-tournament prize modifier (1×/2×/3×/6× for NAO/Katushai/WAR/World)."""
+    """Base credit value for a Money (Large) item. Each Money (Large) item received
+    credits this amount (plus money_large_step growth) to every HAR's wallet at once,
+    not just the currently active HAR."""
     display_name = "Money (Large) Value"
     range_start = 500
     range_end   = 100000
     default     = 15000
+
+
+class MoneySmallStep(Range):
+    """Extra credits added to the Money (Small) award for each Money (Small) item
+    already received this game (0 = every check is worth exactly money_small_value)."""
+    display_name = "Money (Small) Growth Step"
+    range_start = 0
+    range_end   = 5000
+    default     = 150
+
+
+class MoneyLargeStep(Range):
+    """Extra credits added to the Money (Large) award for each Money (Large) item
+    already received this game (0 = every check is worth exactly money_large_value)."""
+    display_name = "Money (Large) Growth Step"
+    range_start = 0
+    range_end   = 20000
+    default     = 750
 
 
 class ShopHints(Toggle):
@@ -111,5 +131,7 @@ class OMFOptions(PerGameCommonOptions):
     buy_cost_factor:       BuyCostFactor
     money_small_value:     MoneySmallValue
     money_large_value:     MoneyLargeValue
+    money_small_step:      MoneySmallStep
+    money_large_step:      MoneyLargeStep
     shop_hints:            ShopHints
     difficulty:            Difficulty
