@@ -62,7 +62,7 @@ class BuyCostFactor(Range):
     display_name = "Buy Cost Factor"
     range_start = 1
     range_end   = 1000
-    default     = 10
+    default     = 20
 
 
 class MoneySmallValue(Range):
@@ -72,7 +72,7 @@ class MoneySmallValue(Range):
     display_name = "Money (Small) Value"
     range_start = 100
     range_end   = 50000
-    default     = 3000
+    default     = 1500
 
 
 class MoneyLargeValue(Range):
@@ -82,7 +82,7 @@ class MoneyLargeValue(Range):
     display_name = "Money (Large) Value"
     range_start = 500
     range_end   = 100000
-    default     = 15000
+    default     = 3000
 
 
 class MoneySmallStep(Range):
@@ -91,7 +91,7 @@ class MoneySmallStep(Range):
     display_name = "Money (Small) Growth Step"
     range_start = 0
     range_end   = 5000
-    default     = 150
+    default     = 100
 
 
 class MoneyLargeStep(Range):
@@ -100,7 +100,7 @@ class MoneyLargeStep(Range):
     display_name = "Money (Large) Growth Step"
     range_start = 0
     range_end   = 20000
-    default     = 750
+    default     = 200
 
 
 class ShopHints(Toggle):
